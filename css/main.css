@@ -257,10 +257,13 @@
   .bgp .bgp-mega__grid--merek { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
   .bgp .bgp-mega__grid--merek .bgp-brand { height: 104px; }
   .bgp .bgp-mega__grid--merek .bgp-merek-ganti .bgp-merek-nama { font-size: 22px; }
-  .bgp .bgp-mega__cat-link .bgp-mini__img { aspect-ratio: 4 / 3; }
+
+  .bgp .bgp-mega__grid--kategori { display: block; columns: 4; column-gap: 24px; }
+  .bgp .bgp-mega__cat { break-inside: avoid; padding-bottom: 20px; }
+  .bgp .bgp-mega__cat-link { display: flex; flex-direction: row; align-items: center; gap: 10px; margin-bottom: 6px; }
+  .bgp .bgp-mega__cat-link .bgp-mini__img { flex: 0 0 48px; width: 48px; padding: 0; border-radius: 9px; font-size: 16px; }
   .bgp .bgp-mega__cat-link:hover .bgp-mini__img { border-color: #91c7e4; }
   .bgp .bgp-mega__cat-link:hover .bgp-mega__cat-name { color: var(--blue); }
-  .bgp .bgp-mega__cat-name { margin: 10px 0 5px; }
   .bgp .bgp-mega__sub { display: block; padding: 3px 0; font-size: 12px; line-height: 1.4; color: var(--muted); }
   .bgp .bgp-mega__sub:hover { color: var(--blue); }
 }
@@ -268,6 +271,8 @@
 .bgp .bgp-mini__img {
   aspect-ratio: 1;
   display: grid;
+  grid-template: minmax(0, 1fr) / minmax(0, 1fr);
+  min-height: 0;
   place-items: center;
   overflow: hidden;
   padding: 10px;
@@ -301,6 +306,9 @@
 }
 .bgp .bgp-mini__garis { display: block; height: 12px; width: 72%; border-radius: 6px; margin-top: 10px; }
 @keyframes bgpKilau { from { background-position: 200% 0; } to { background-position: -200% 0; } }
+@media (min-width: 768px) and (max-width: 1199.98px) {
+  .bgp .bgp-mega__grid--kategori { columns: 3; }
+}
 @media (min-width: 768px) and (max-width: 991.98px) {
   .bgp .bgp-mega__grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
@@ -553,6 +561,18 @@
   color: #accad9;
 }
 .bgp .bgp-crumb a:hover { color: #fff; }
+
+.bgp .bgp-crumb--produk {
+  --bs-breadcrumb-margin-bottom: 14px;
+  --bs-breadcrumb-font-size: 14px;
+  --bs-breadcrumb-divider: ">";
+  --bs-breadcrumb-divider-color: #8a9aa6;
+  --bs-breadcrumb-item-active-color: var(--navy);
+  --bs-breadcrumb-item-padding-x: .55rem;
+  color: var(--navy);
+}
+.bgp .bgp-crumb--produk a { color: var(--navy); text-decoration: underline; text-underline-offset: 3px; }
+.bgp .bgp-crumb--produk a:hover { color: var(--blue); }
 
 .bgp .bgp-feature { height: 100%; border: 1px solid var(--line); background: #fff; padding: 27px; border-radius: 15px; }
 .bgp .bgp-feature b { display: block; color: #0d75a8; font-size: 32px; margin-bottom: 15px; }

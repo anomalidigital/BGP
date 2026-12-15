@@ -102,6 +102,8 @@
 .bgp .bgp-pcard:hover { border-color: #91c7e4; }
 .bgp .bgp-pcard__img {
   display: grid;
+  grid-template: minmax(0, 1fr) / minmax(0, 1fr);
+  min-height: 0;
   place-items: center;
   aspect-ratio: 1;
   padding: 18px;

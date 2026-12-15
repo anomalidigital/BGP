@@ -145,7 +145,6 @@
   var inputCari = document.getElementById('bgpCariProduk');
   var katalogEl = document.getElementById('katalog');
   var kategoriAktif = katalogEl ? katalogEl.getAttribute('data-kategori') || '' : '';
-  var chipKategori = kategoriAktif ? document.querySelector('.bgp-active .bgp-chip') : null;
   var hasilAsli = null;
   var jedaCari = null;
   var cariKini = '';
@@ -269,7 +268,6 @@
 
     var isi = document.createDocumentFragment();
     var aktif = buat('div', 'bgp-active');
-    if (chipKategori) aktif.appendChild(chipKategori.cloneNode(true));
     var chip = tombol('bgp-chip bgp-chip--hapus', (merek ? 'Merek ' + merek : '“' + cariKini + '”') + ' ',
       { 'data-aksi': 'hapus-cari', 'aria-label': 'Hapus pencarian ' + cariKini });
     chip.appendChild(ikon('fa-xmark'));
