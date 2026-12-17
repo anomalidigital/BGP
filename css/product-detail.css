@@ -1,4 +1,4 @@
-.bgp .bgp-page-hero--detail { padding: 56px 0 58px; }
+.bgp .bgp-page-hero--detail { min-height: 0; padding: 56px 0 58px; }
 .bgp .bgp-page-hero--detail h1 { font-size: clamp(30px, 3.4vw, 46px); max-width: 860px; }
 
 .bgp .bgp-detail { padding-top: 56px; }
