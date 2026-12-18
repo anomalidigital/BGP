@@ -242,8 +242,14 @@
     var wadah = toolbar.parentNode;
     var q = cariKini.toLowerCase();
     var merek = (window.BGP_MEREK || []).filter(function (m) { return m.toLowerCase() === q; })[0] || '';
+    // Kode tipe juga dicocokkan, termasuk tanpa spasi/titik/strip ("twi4 03" = "TWI4.03").
+    var rapat = function (s) { return s.replace(/[^a-z0-9]/g, ''); };
+    var qRapat = rapat(q);
+    var cocokTipe = function (p) {
+      return !!p.t && (p.t.indexOf(q) >= 0 || (qRapat.length >= 3 && rapat(p.t).indexOf(qRapat) >= 0));
+    };
     var cocok = window.BGP_PRODUK.filter(function (p) {
-      return p.n.indexOf(q) >= 0 && (!kategoriAktif || p.k.indexOf(kategoriAktif) >= 0);
+      return (p.n.indexOf(q) >= 0 || cocokTipe(p)) && (!kategoriAktif || p.k.indexOf(kategoriAktif) >= 0);
     });
     jumlahHalamanCari = Math.max(1, Math.ceil(cocok.length / UKURAN));
     if (halamanCari >= jumlahHalamanCari) halamanCari = 0;
