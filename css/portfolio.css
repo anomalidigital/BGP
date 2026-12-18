@@ -1,0 +1,20 @@
+.bgp .bgp-proyek { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2.7fr); gap: 24px clamp(28px, 3.6vw, 48px); align-items: start; }
+.bgp .bgp-proyek + .bgp-proyek { margin-top: clamp(40px, 4.4vw, 60px); padding-top: clamp(40px, 4.4vw, 60px); border-top: 1px solid var(--line); }
+
+.bgp .bgp-proyek__info h2 { margin-bottom: 16px; font-size: clamp(24px, 2.3vw, 32px); line-height: 1.2; text-wrap: balance; }
+.bgp .bgp-proyek__info p { margin: 0; font-size: 16px; line-height: 1.7; color: var(--muted); }
+
+.bgp .bgp-proyek__foto { display: grid; gap: 8px; height: clamp(270px, 24vw, 345px); border-radius: 20px; overflow: hidden; }
+.bgp .bgp-proyek__foto img { display: block; width: 100%; height: 100%; min-height: 0; object-fit: cover; }
+.bgp .bgp-proyek__foto--banyak { grid-template: minmax(0, 1fr) minmax(0, 1fr) / minmax(0, 2.6fr) minmax(0, 1fr); }
+.bgp .bgp-proyek__foto--banyak img:first-child { grid-row: 1 / -1; }
+
+@media (max-width: 991.98px) {
+  .bgp .bgp-proyek { grid-template-columns: minmax(0, 1fr); }
+  .bgp .bgp-proyek__info h2 { margin-bottom: 8px; }
+  .bgp .bgp-proyek__foto { height: clamp(230px, 45vw, 400px); }
+}
+@media (max-width: 575.98px) {
+  .bgp .bgp-proyek__foto--banyak { height: auto; grid-template: 220px 112px / minmax(0, 1fr) minmax(0, 1fr); }
+  .bgp .bgp-proyek__foto--banyak img:first-child { grid-row: auto; grid-column: 1 / -1; }
+}
