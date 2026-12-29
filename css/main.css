@@ -114,8 +114,7 @@
   position: sticky;
   top: 0;
   z-index: 1020;
-  background: rgba(255, 255, 255, .96);
-  backdrop-filter: blur(15px);
+  background: #fff;
   border-bottom: 1px solid #e6edf1;
 }
 .bgp .bgp-navbar { --bs-navbar-padding-x: 0; --bs-navbar-padding-y: 0; }
@@ -469,6 +468,8 @@
   transform-origin: center bottom;
   transition: transform .5s cubic-bezier(.2, .8, .2, 1), filter .4s;
 }
+
+.bgp .bgp-product__img i { position: absolute; left: 0; right: 0; bottom: 34px; font-size: clamp(64px, 7.4vw, 104px); line-height: 1; color: rgba(255, 255, 255, .86); }
 
 .bgp .bgp-product__img::before {
   content: '';
